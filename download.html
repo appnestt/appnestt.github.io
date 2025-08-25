@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Download App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f9fafb; color: #1e293b; padding: 40px 20px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .card {
+      background: white; border-radius: 16px; padding: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); text-align: center;
+    }
+    .card img { width: 100px; height: 100px; border-radius: 20px; object-fit: cover; margin-bottom: 18px; }
+    h2 { margin: 6px 0 6px; font-size: 24px; }
+    .meta { color: #64748b; margin: 6px 0; font-size: 14px; }
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border: none; border-radius: 10px;
+      background: #2563eb; color: white; font-weight: 600; font-size: 16px; cursor: pointer; transition: 0.25s; text-decoration: none; margin-top: 16px;
+    }
+    .download-btn:hover { background: #1d4ed8; }
+    .quick-links {
+      display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap;
+    }
+    .qlink {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    .home { background: #e2e8f0; color: #0f172a; }
+    .tg { background: #229ED9; color: #fff; }
+    .sep { height: 1px; background: #e5e7eb; margin: 22px 0; }
+    .err { text-align: center; color: #ef4444; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <img id="app-icon" src="" alt="App Icon">
+    <h2 id="app-name">Loading...</h2>
+    <p class="meta">Version: <span id="app-version">—</span></p>
+    <p class="meta">Uploaded on: <span id="app-date">—</span></p>
+    <a id="download-link" href="#" class="download-btn" target="_blank">
+      <i class="fa-solid fa-download"></i> Download
+    </a>
+
+    <div class="sep"></div>
+    <div class="quick-links">
+      <a class="qlink home" href="index.html"><i class="fa-solid fa-house"></i> Go to Home</a>
+      <a class="qlink tg" href="https://t.me/BadShahModz" target="_blank"><i class="fa-brands fa-telegram"></i> Join Telegram</a>
+    </div>
+  </div>
+  <p id="error" class="err" style="display:none;">App not found.</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyBoIFTdqtSiEHP6t5F1qyjyC7j2QZHX72s",authDomain:"nudge-6ewqh.firebaseapp.com",projectId:"nudge-6ewqh",storageBucket:"nudge-6ewqh.appspot.com",messagingSenderId:"948786100862",appId:"1:948786100862:web:13f38ede345fbcfce7f62f"};
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+function getParam(name){
+  const url = new URL(window.location.href);
+  return url.searchParams.get(name);
+}
+
+function formatDate(ts){
+  try{
+    if(!ts) return new Date().toDateString();
+    // ts might be number (Date.now()) or Firestore Timestamp-like {seconds}
+    if(typeof ts === 'number') return new Date(ts).toDateString();
+    if(ts.seconds) return new Date(ts.seconds*1000).toDateString();
+    return new Date(ts).toDateString();
+  }catch(e){ return new Date().toDateString(); }
+}
+
+const id=getParam('id');
+
+if(!id){
+  document.getElementById('card').style.display='none';
+  const e=document.getElementById('error'); e.style.display='block'; e.innerText='Missing app id.';
+}else{
+  const ref=doc(db,'apps',id);
+  const snap=await getDoc(ref);
+  if(!snap.exists()){
+    document.getElementById('card').style.display='none';
+    const e=document.getElementById('error'); e.style.display='block'; e.innerText='App not found.';
+  }else{
+    const app=snap.data();
+    document.getElementById('app-icon').src = app.iconUrl || '';
+    document.getElementById('app-name').innerText = app.name || 'Unknown App';
+    document.getElementById('app-version').innerText = app.version || '—';
+    document.getElementById('app-date').innerText = formatDate(app.createdAt);
+    const link=document.getElementById('download-link');
+    link.href = app.apkUrl || '#';
+    if(!app.apkUrl){ link.setAttribute('disabled','true'); link.style.opacity='0.6'; }
+  }
+}
+</script>
+</body>
+</html>
