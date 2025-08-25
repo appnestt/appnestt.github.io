@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppNest - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #00aaff;
+            --background-gradient: linear-gradient(135deg, #2b2d42 0%, #1a1a2e 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #edf2f4;
+            --text-muted: #8d99ae;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --success-color: #4caf50;
+            --error-color: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Glassmorphism Helper --- */
+        .glass-effect {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            border-radius: 1rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        /* --- Utility Classes --- */
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Login Modal --- */
+        #login-modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        #login-modal .modal-content {
+            width: 90%;
+            max-width: 400px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            animation: fadeIn 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+        }
+
+        #login-modal h2 {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 1.75rem;
+        }
+
+        #login-modal p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        #login-modal input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            letter-spacing: 0.5rem;
+            text-align: center;
+        }
+        
+        #login-modal #access-message {
+            font-weight: 500;
+            height: 20px;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        /* --- Main Admin Panel --- */
+        #admin-panel {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: flex-end;
+        }
+
+        .search-bar {
+            position: relative;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            font-size: 1rem;
+        }
+
+        .search-bar .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* --- Buttons --- */
+        button, .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 170, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: var(--glass-bg);
+            color: var(--text-color);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-secondary:hover {
+            background-color: var(--glass-border);
+        }
+        
+        .btn-danger {
+            background-color: var(--error-color);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        /* --- App Grid --- */
+        #app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- App Card --- */
+        .app-card {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--shadow-color);
+        }
+
+        .app-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .app-card-header img {
+            width: 64px;
+            height: 64px;
+            border-radius: 0.75rem;
+            object-fit: cover;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .app-card-header .app-info {
+            overflow: hidden;
+        }
+        
+        .app-card-header .app-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .app-card-header .app-version {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .app-card .app-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .app-card-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .app-card-actions .btn {
+            flex-grow: 1;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- Modals (Add/Edit) --- */
+        .form-modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .form-modal.fade-out {
+            animation: fadeOut 0.3s ease forwards;
+        }
+
+        .form-modal .modal-content {
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-modal h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        input[type="text"], input[type="url"], input[type="password"], textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* --- Toast Notification --- */
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            color: #fff;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+        }
+        
+        #toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        #toast.success { background-color: var(--success-color); }
+        #toast.error { background-color: var(--error-color); }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .header-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-bar {
+                max-width: none;
+            }
+            
+            #app-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-modal">
+        <div class="modal-content glass-effect">
+            <h2>Admin Access</h2>
+            <p>Enter the secret code to continue</p>
+            <form id="login-form">
+                <input type="password" id="secret-code" placeholder="----" maxlength="4" autofocus>
+                <div id="access-message"></div>
+                <button type="submit" class="btn btn-primary">Unlock</button>
+            </form>
+        </div>
+    </div>
+
+    <main id="admin-panel" class="hidden">
+        <header>
+            <h1>AppNest Panel</h1>
+            <div class="header-controls">
+                <div class="search-bar">
+                    <span class="search-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </span>
+                    <input type="text" id="search-input" placeholder="Search apps...">
+                </div>
+                <button id="add-app-btn" class="btn btn-primary">Add New App</button>
+            </div>
+        </header>
+
+        <section id="app-grid"></section>
+    </main>
+    
+    <div id="app-modal" class="form-modal hidden">
+        <div class="modal-content glass-effect">
+            <h2 id="modal-title">Add New App</h2>
+            <form id="app-form">
+                <input type="hidden" id="app-id">
+                <div class="form-group">
+                    <label for="app-name">App Name</label>
+                    <input type="text" id="app-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="app-version">Version</label>
+                    <input type="text" id="app-version" required>
+                </div>
+                <div class="form-group">
+                    <label for="app-icon-url">App Icon Link (URL)</label>
+                    <input type="url" id="app-icon-url" required>
+                </div>
+                <div class="form-group">
+                    <label for="app-apk-url">APK Download Link (URL)</label>
+                    <input type="url" id="app-apk-url" required>
+                </div>
+                <div class="form-group">
+                    <label for="app-description">Description</label>
+                    <textarea id="app-description" rows="3" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save App</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="toast"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // --- Firebase Configuration ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoIFTdqtSiEHP6t5F1qyjyC7j2QZHX72s",
+            authDomain: "nudge-6ewqh.firebaseapp.com",
+            projectId: "nudge-6ewqh",
+            storageBucket: "nudge-6ewqh.appspot.com",
+            messagingSenderId: "948786100862",
+            appId: "1:948786100862:web:13f38ede345fbcfce7f62f"
+        };
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const appsCollectionRef = collection(db, "apps");
+        const SECRET_CODE = "3887";
+
+        // --- DOM Elements ---
+        const loginModal = document.getElementById('login-modal');
+        const loginForm = document.getElementById('login-form');
+        const secretCodeInput = document.getElementById('secret-code');
+        const accessMessage = document.getElementById('access-message');
+        const adminPanel = document.getElementById('admin-panel');
+        const appGrid = document.getElementById('app-grid');
+        const searchInput = document.getElementById('search-input');
+        const addAppBtn = document.getElementById('add-app-btn');
+        const appModal = document.getElementById('app-modal');
+        const appForm = document.getElementById('app-form');
+        const modalTitle = document.getElementById('modal-title');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const toast = document.getElementById('toast');
+        
+        // Form Fields
+        const appIdInput = document.getElementById('app-id');
+        const appNameInput = document.getElementById('app-name');
+        const appVersionInput = document.getElementById('app-version');
+        const appIconUrlInput = document.getElementById('app-icon-url');
+        const appApkUrlInput = document.getElementById('app-apk-url');
+        const appDescriptionInput = document.getElementById('app-description');
+
+        // --- State ---
+        let allApps = [];
+
+        // --- Authentication (Secret Code) ---
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (secretCodeInput.value === SECRET_CODE) {
+                loginModal.style.animation = 'fadeOut 0.5s ease forwards';
+                setTimeout(() => {
+                    loginModal.classList.add('hidden');
+                    adminPanel.classList.remove('hidden');
+                    // Start realtime listening after unlocked
+                    startRealtimeListener();
+                }, 500);
+            } else {
+                accessMessage.textContent = 'Access Denied';
+                accessMessage.style.color = 'var(--error-color)';
+                secretCodeInput.style.borderColor = 'var(--error-color)';
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            }
+        });
+
+        // --- Toast Notifications ---
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = `show ${type}`;
+            setTimeout(() => {
+                toast.className = toast.className.replace('show', '');
+            }, 3000);
+        }
+
+        // --- Modal Handling ---
+        function showModal(isEdit = false, appData = null) {
+            appForm.reset();
+            appIdInput.value = '';
+            
+            if (isEdit && appData) {
+                modalTitle.textContent = 'Edit App';
+                appIdInput.value = appData.id;
+                appNameInput.value = appData.name || '';
+                appVersionInput.value = appData.version || '';
+                appDescriptionInput.value = appData.description || '';
+                appIconUrlInput.value = appData.iconUrl || '';
+                appApkUrlInput.value = appData.apkUrl || '';
+            } else {
+                modalTitle.textContent = 'Add New App';
+            }
+            
+            appModal.classList.remove('hidden');
+        }
+
+        function hideModal() {
+            appModal.classList.add('fade-out');
+            setTimeout(() => {
+                appModal.classList.add('hidden');
+                appModal.classList.remove('fade-out');
+            }, 300);
+        }
+        
+        addAppBtn.addEventListener('click', () => showModal());
+        cancelBtn.addEventListener('click', hideModal);
+
+        // --- Realtime Listener (onSnapshot) ---
+        let unsubscribe = null;
+        function startRealtimeListener(){
+            if (unsubscribe) unsubscribe();
+            unsubscribe = onSnapshot(appsCollectionRef, (snapshot) => {
+                allApps = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderApps(allApps);
+            }, (err) => {
+                console.error("Realtime error:", err);
+                showToast('Failed to sync apps in realtime.', 'error');
+            });
+        }
+
+        // --- Render App Cards ---
+        function renderApps(apps) {
+            appGrid.innerHTML = '';
+            if (!apps || apps.length === 0) {
+                appGrid.innerHTML = '<p style="color:var(--text-muted)">No apps found. Add one to get started!</p>';
+                return;
+            }
+            
+            apps.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'app-card glass-effect';
+                card.innerHTML = `
+                    <div class="app-card-header">
+                        <img src="${app.iconUrl || 'https://via.placeholder.com/64'}" alt="${(app.name||'App')} icon" onerror="this.onerror=null;this.src='https://via.placeholder.com/64';">
+                        <div class="app-info">
+                            <h3 class="app-name">${app.name || ''}</h3>
+                            <span class="app-version">${app.version || ''}</span>
+                        </div>
+                    </div>
+                    <p class="app-description">${app.description || ''}</p>
+                    <div class="app-card-actions">
+                        <a href="${app.apkUrl || '#'}" target="_blank" class="btn btn-secondary download-btn">Download</a>
+                        <button class="btn btn-secondary edit-btn">Edit</button>
+                        <button class="btn btn-danger delete-btn">Delete</button>
+                    </div>
+                `;
+                
+               // Add event listeners
+                const editBtn = card.querySelector('.edit-btn');
+                const delBtn = card.querySelector('.delete-btn');
+                const downloadBtn = card.querySelector('.download-btn');
+
+                editBtn.addEventListener('click', () => showModal(true, app));
+                delBtn.addEventListener('click', () => confirmDelete(app.id, app.name));
+                // Admin download should just open link; not increment downloads here to avoid double-counting from public index
+                downloadBtn.addEventListener('click', (e)=> {
+                    // open in new tab (anchor already has target), allow default behavior
+                });
+
+                appGrid.appendChild(card);
+            });
+        }
+
+        // --- Add or Update App (Add default rating/downloads/tags) ---
+        appForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const appId = appIdInput.value;
+            
+            const appData = {
+                name: appNameInput.value.trim(),
+                version: appVersionInput.value.trim(),
+                description: appDescriptionInput.value.trim(),
+                iconUrl: appIconUrlInput.value.trim(),
+                apkUrl: appApkUrlInput.value.trim(),
+                // ensure default numeric fields exist
+                rating: 0,
+                downloads: 0,
+                tags: [],
+                updatedAt: serverTimestamp()
+            };
+
+            try {
+                if (appId) { // Update existing app
+                    const appRef = doc(db, "apps", appId);
+                    // preserve existing downloads/rating/tags if they already exist
+                    const updates = { ...appData };
+                    await updateDoc(appRef, updates);
+                    showToast('App updated successfully!');
+                } else { // Add new app
+                    await addDoc(appsCollectionRef, { ...appData, createdAt: serverTimestamp() });
+                    showToast('App added successfully!');
+                }
+                hideModal();
+            } catch (error) {
+                console.error("Error saving app: ", error);
+                showToast('Failed to save app.', 'error');
+            }
+        });
+
+        // --- Delete App ---
+        function confirmDelete(id, name) {
+            if (confirm(`Are you sure you want to delete "${name}"? This action cannot be undone.`)) {
+                handleDelete(id);
+            }
+        }
+
+        async function handleDelete(id) {
+            try {
+                await deleteDoc(doc(db, "apps", id));
+                showToast('App deleted successfully.');
+            } catch (error) {
+                console.error("Error deleting app: ", error);
+                showToast('Failed to delete app.', 'error');
+            }
+        }
+
+        // --- Search & Filter (works on local allApps) ---
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredApps = allApps.filter(app => {
+                return (app.name || '').toLowerCase().includes(searchTerm) ||
+                       (app.version || '').toLowerCase().includes(searchTerm) ||
+                       (app.description || '').toLowerCase().includes(searchTerm);
+            });
+            renderApps(filteredApps);
+        });
+
+        // Start locked until secret code entered. (listener starts on unlock)
+    </script>
+
+</body>
+</html>
