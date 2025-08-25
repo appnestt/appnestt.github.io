@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - AppNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .logo i {
+      margin-right: 12px;
+      font-size: 28px;
+    }
+    
+    .logo:hover {
+      color: var(--primary-dark);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    /* Main Content */
+    main {
+      padding: 120px 5% 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .page-title {
+      margin-bottom: 30px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark);
+      position: relative;
+      padding-bottom: 15px;
+      text-align: center;
+    }
+    
+    .page-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    .about-section {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    
+    .about-section h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .about-section h2 i {
+      color: var(--secondary);
+    }
+    
+    .about-section p {
+      margin-bottom: 15px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+    
+    .creator-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      border-radius: var(--radius);
+    }
+    
+    .creator-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 50px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    
+    .creator-card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .creator-card .role {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .creator-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .creator-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .creator-links a:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+    
+    .tech-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .tech-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    
+    .tech-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+    
+    .tech-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+    
+    .tech-name {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .feature-item {
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: var(--radius);
+      text-align: center;
+      transition: var(--transition);
+    }
+    
+    .feature-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+    
+    .feature-icon {
+      font-size: 30px;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .feature-item h4 {
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .feature-item p {
+      color: var(--gray);
+      font-size: 14px;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: white;
+      border-radius: var(--radius);
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 5%;
+      text-align: center;
+      margin-top: 60px;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 20px 0;
+    }
+    
+    .footer-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .copyright {
+      margin-top: 20px;
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 5%;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      main {
+        padding: 150px 5% 30px;
+      }
+      
+      .page-title {
+        font-size: 28px;
+      }
+      
+      .tech-stack,
+      .features-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo"><i class="fa-solid fa-dove"></i>AppNest</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">About AppNest</h1>
+  
+  <div class="about-content">
+    <section class="about-section">
+      <h2><i class="fa-solid fa-circle-info"></i> What is AppNest?</h2>
+      <p>AppNest is a revolutionary platform created on August 20, 2025, that provides users with access to both MOD APKs and original APK files for various Android applications. Our mission is to make app discovery and installation seamless and enjoyable.</p>
+      <p>Whether you're looking for enhanced features through MOD APKs or the authentic experience with original APKs, AppNest is your trusted destination for all your Android app needs.</p>
+    </section>
+    
+    <section class="about-section">
+      <h2><i class="fa-solid fa-user-tie"></i> About the Creator</h2>
+      <div class="creator-card">
+        <div class="creator-avatar">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <h3>Rao Jatin</h3>
+        <p class="role">Tech Developer & Founder</p>
+        <p>Rao Jatin is an accomplished tech developer with a passion for creating innovative digital solutions. With expertise in web technologies and mobile applications, he has built AppNest to revolutionize how users discover and access Android applications.</p>
+        <p>When he's not coding, Rao Jatin enjoys exploring new technologies, contributing to open-source projects, and sharing his knowledge with the developer community.</p>
+        <div class="creator-links">
+          <a href="https://raojatin.xo.je/" title="Portfolio"><i class="fa-solid fa-globe"></i></a>
+          <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </section>
+    
+    <section class="about-section">
+      <h2><i class="fa-solid fa-laptop-code"></i> Technology Stack</h2>
+      <p>AppNest is built using cutting-edge web technologies to ensure a fast, secure, and responsive experience:</p>
+      <div class="tech-stack">
+        <div class="tech-item">
+          <div class="tech-icon"><i class="fa-brands fa-html5"></i></div>
+          <span class="tech-name">HTML5</span>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon"><i class="fa-brands fa-css3-alt"></i></div>
+          <span class="tech-name">CSS3</span>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon"><i class="fa-brands fa-js"></i></div>
+          <span class="tech-name">JavaScript</span>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon"><i class="fa-solid fa-database"></i></div>
+          <span class="tech-name">JSON</span>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon"><i class="fa-solid fa-cloud"></i></div>
+          <span class="tech-name">Firebase</span>
+        </div>
+      </div>
+    </section>
+    
+    <section class="about-section">
+      <h2><i class="fa-solid fa-star"></i> Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-mobile-alt"></i></div>
+          <h4>MOD APKs Available</h4>
+          <p>Access modified versions of popular apps with enhanced features and capabilities.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-check-circle"></i></div>
+          <h4>Original APKs</h4>
+          <p>Download authentic, unmodified versions of applications directly from our platform.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-download"></i></div>
+          <h4>Easy Downloads</h4>
+          <p>Simple and fast download process with direct links and no unnecessary redirects.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-shield-alt"></i></div>
+          <h4>Safe & Secure</h4>
+          <p>All applications are thoroughly checked for malware and security issues.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="about-section">
+      <h2><i class="fa-solid fa-chart-line"></i> Our Impact</h2>
+      <p>Since our launch in 2025, AppNest has quickly become a trusted resource for Android users worldwide:</p>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Apps Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">99%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Service Availability</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="logo" style="justify-content: center; color: white; margin-bottom: 20px;">
+      <i class="fa-solid fa-dove"></i>AppNest
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms of Service</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+    <div class="copyright">
+      &copy; 2025 AppNest. Created by Rao Jatin. All rights reserved.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,419 +1,550 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AppNest - Your Source for Android Apps</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppNest - Discover Android Apps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s ease;
+    }
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <style>
-        /* CSS STYLES - UI unchanged from original */
-        :root {
-            --primary-color: #007aff;
-            --primary-light: #e6f2ff;
-            --primary-hover: #0056b3;
-            --gradient-start: #007aff;
-            --gradient-end: #00c6ff;
-            --text-dark: #1d2b38;
-            --text-light: #6a778e;
-            --background-color: #f8f9fa;
-            --card-bg: #ffffff;
-            --card-shadow: 0 4px 6px rgba(0,0,0,0.04);
-            --card-hover-shadow: 0 10px 30px rgba(0, 122, 255, 0.15);
-            --border-radius: 16px;
-            --transition-speed: 0.3s ease;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--background-color); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
-
-        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
-        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
-
-        .header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 16px 0; transition: all var(--transition-speed); }
-        .header.scrolled { background-color: rgba(255,255,255,0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-
-        .header-content { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; text-decoration: none; color: var(--text-dark); }
-        .logo i { color: var(--primary-color); font-size: 32px; margin-right: 12px; }
-        .logo h1 { font-size: 26px; font-weight: 700; }
-
-        .profile-area { position: relative; }
-        .profile-icon { width: 48px; height: 48px; border-radius: 50%; background-color: #fff; box-shadow: var(--card-shadow); display: flex; justify-content: center; align-items: center; font-size: 22px; color: var(--primary-color); cursor: pointer; transition: transform var(--transition-speed); }
-        .profile-dropdown { display: none; position: absolute; top: 65px; right: 0; width: 280px; background-color: var(--card-bg); border-radius: var(--border-radius); box-shadow: var(--card-hover-shadow); padding: 20px; z-index: 100; border: 1px solid #eef2f7; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity 0.2s ease, transform 0.2s ease; }
-        .profile-dropdown.active { display: block; opacity: 1; transform: translateY(0); }
-        .profile-dropdown p.name { font-weight: 600; font-size: 16px; }
-        .profile-dropdown p.email { font-size: 13px; color: var(--text-light); margin-bottom: 20px; word-wrap: break-word; }
-        .auth-button, .logout-button { display: block; width: 100%; padding: 12px; border: none; border-radius: 10px; background-image: linear-gradient(45deg, var(--gradient-start), var(--gradient-end)); color: white; font-weight: 600; cursor: pointer; transition: all var(--transition-speed); box-shadow: 0 4px 15px rgba(0, 122, 255, 0.2); }
-
-        .hero { padding: 160px 0 80px; text-align: center; background-image: linear-gradient(180deg, var(--primary-light) 0%, #ffffff 100%); }
-        .hero h2 { font-size: 56px; font-weight: 800; margin-bottom: 16px; line-height: 1.2; animation-delay: 0.1s; }
-        .hero p { font-size: 20px; color: var(--text-light); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; animation-delay: 0.2s; }
-        .search-area { animation-delay: 0.3s; }
-        .search-container { position: relative; max-width: 600px; margin: 0 auto 24px auto; }
-        .search-container i { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
-        .search-bar { width: 100%; padding: 18px 24px 18px 50px; font-size: 16px; border: none; border-radius: 50px; outline: none; box-shadow: var(--card-shadow); transition: box-shadow var(--transition-speed); }
-        .tag-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 60px; }
-        .tag-filter { padding: 8px 20px; border-radius: 50px; border: 1px solid #dbe3eb; font-size: 14px; font-weight: 500; background-color: #fff; color: var(--text-dark); cursor: pointer; transition: all var(--transition-speed); }
-        .tag-filter.active { background-color: var(--primary-color); border-color: var(--primary-color); color: #fff; }
-
-        .stats-counters { display: flex; justify-content: center; gap: 60px; margin-top: 60px; animation-delay: 0.4s; }
-        .counter .count { font-size: 40px; font-weight: 700; color: var(--text-dark); }
-        .counter .label { font-size: 16px; color: var(--text-light); }
-
-        .app-collection { padding: 60px 0; }
-        .app-collection-header { text-align: center; margin-bottom: 50px; }
-        .app-collection-header h2 { font-size: 36px; font-weight: 700; }
-
-        .loader { width: 50px; height: 50px; border: 5px solid var(--primary-light); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin: 40px auto; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
-        .no-apps-message { grid-column: 1 / -1; text-align: center; color: var(--text-light); padding: 50px; background-color: var(--card-bg); border-radius: var(--border-radius); }
-
-        .app-card { background: var(--card-bg); border-radius: var(--border-radius); box-shadow: var(--card-shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform var(--transition-speed), box-shadow var(--transition-speed); opacity: 0; transform: translateY(20px); }
-        .app-card.is-visible { opacity: 1; transform: translateY(0); }
-        .app-card:hover { transform: translateY(-10px); box-shadow: var(--card-hover-shadow); }
-        .app-card-content { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
-        .app-card-header { display: flex; align-items: center; margin-bottom: 16px; }
-        .app-image { width: 64px; height: 64px; border-radius: 14px; margin-right: 16px; object-fit: cover; flex-shrink: 0; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
-        .app-info { flex-grow: 1; }
-        .app-name { font-size: 20px; font-weight: 600; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .app-meta { display: flex; align-items: center; gap: 16px; color: var(--text-light); font-size: 14px; }
-        .app-rating i { color: #FFC107; }
-        .app-description { font-size: 14px; color: var(--text-light); flex-grow: 1; margin-bottom: 24px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .download-btn { display: block; width: 100%; background-color: var(--primary-light); color: var(--primary-color); text-align: center; padding: 14px; border-radius: 10px; text-decoration: none; font-weight: 600; transition: all var(--transition-speed); }
-        .download-btn:hover { background-color: var(--primary-color); color: white; transform: scale(1.03); }
-
-        .footer { background-color: #eef2f7; color: var(--text-light); padding: 50px 0; text-align: center; font-size: 14px; margin-top: 60px; }
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(29, 43, 56, 0.6); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out; }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal { background: white; padding: 40px; border-radius: var(--border-radius); width: 90%; max-width: 420px; text-align: center; position: relative; transform: scale(0.9); transition: transform 0.2s ease-in-out; }
-        .modal-overlay.active .modal { transform: scale(1); }
-        .modal h3 { font-size: 26px; margin-bottom: 16px; }
-        .modal p { margin-bottom: 30px; color: var(--text-light); }
-        .modal-close { position: absolute; top: 16px; right: 16px; font-size: 28px; color: var(--text-light); cursor: pointer; transition: color var(--transition-speed); }
-        .modal-close:hover { color: var(--text-dark); }
-
-        @media (max-width: 768px) { .hero h2 { font-size: 40px; } .hero p { font-size: 18px; } .stats-counters { flex-direction: column; gap: 30px; } }
-        @media (max-width: 480px) { .container { padding: 0 16px; } .hero h2 { font-size: 32px; } .hero p { font-size: 16px; } .logo h1 { font-size: 22px; } .logo i { font-size: 28px; } .profile-icon { width: 42px; height: 42px; } .profile-dropdown { width: 250px; } }
-    </style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .logo i {
+      margin-right: 12px;
+      font-size: 28px;
+    }
+    
+    .logo:hover {
+      color: var(--primary-dark);
+    }
+    
+    .profile-container {
+      position: relative;
+    }
+    
+    .profile-icon {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .profile-icon:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    .profile-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      width: 280px;
+      padding: 20px;
+      z-index: 200;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .profile-dropdown.active {
+      display: block;
+    }
+    
+    .profile-dropdown .user-info {
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    
+    .profile-dropdown .user-info p {
+      margin: 5px 0;
+    }
+    
+    .profile-dropdown .user-info p:first-child {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .profile-dropdown .user-info p:last-child {
+      color: var(--gray);
+      font-size: 14px;
+    }
+    
+    .profile-dropdown a {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    
+    .profile-dropdown a i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    
+    .profile-dropdown a:hover {
+      color: var(--primary);
+    }
+    
+    .profile-dropdown button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: var(--transition);
+    }
+    
+    .profile-dropdown button:hover {
+      background: var(--primary-dark);
+    }
+    
+    /* Main Content */
+    main {
+      padding: 120px 5% 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .page-title {
+      margin-bottom: 30px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark);
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .page-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+    
+    .app-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .app-card-header {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+    
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      font-size: 24px;
+      color: var(--primary);
+    }
+    
+    .app-info {
+      flex: 1;
+    }
+    
+    .app-card h3 {
+      margin: 0 0 5px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .app-version {
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    .app-description {
+      color: var(--gray);
+      font-size: 14px;
+      margin: 15px 0;
+      line-height: 1.6;
+    }
+    
+    .app-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 15px 0;
+    }
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    .meta-item i {
+      margin-right: 5px;
+      color: var(--primary);
+    }
+    
+    .app-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    
+    .download-btn, .update-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    
+    .download-btn {
+      background: var(--primary);
+      color: #fff;
+      flex: 2;
+    }
+    
+    .download-btn:hover {
+      background: var(--primary-dark);
+    }
+    
+    .update-btn {
+      background: var(--secondary);
+      color: #fff;
+      flex: 1;
+    }
+    
+    .update-btn:hover {
+      background: var(--secondary-dark);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 5%;
+      }
+      
+      .logo {
+        font-size: 20px;
+      }
+      
+      .logo i {
+        font-size: 24px;
+      }
+      
+      .profile-icon {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+      
+      main {
+        padding: 100px 5% 30px;
+      }
+      
+      .page-title {
+        font-size: 28px;
+      }
+      
+      .app-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .app-card {
+        padding: 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .app-card-header {
+        flex-direction: column;
+      }
+      
+      .app-icon {
+        margin-bottom: 15px;
+      }
+      
+      .app-actions {
+        flex-direction: column;
+      }
+    }
+    
+    /* Loading Animation */
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+      border-radius: 4px;
+    }
+    
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
 </head>
 <body>
+<header>
+  <a href="#" class="logo"><i class="fa-solid fa-dove"></i>AppNest</a>
+  <div class="profile-container">
+    <div class="profile-icon" id="profile-icon"><i class="fa-solid fa-user"></i><span>Login / Signup</span></div>
+    <div class="profile-dropdown" id="profile-dropdown"></div>
+  </div>
+</header>
 
-    <header class="header" id="header">
-        <div class="container header-content">
-            <a href="#" class="logo">
-                <i class="fa-solid fa-sparrow"></i>
-                <h1>AppNest</h1>
-            </a>
-            <div class="profile-area">
-                <div class="profile-icon" id="profile-icon">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-                <div class="profile-dropdown" id="profile-dropdown"></div>
-            </div>
+<main>
+  <h1 class="page-title">Discover Amazing Apps</h1>
+  <div class="app-grid" id="app-grid">
+    <!-- Skeleton loading cards -->
+    <div class="app-card">
+      <div class="app-card-header">
+        <div class="app-icon skeleton" style="width: 60px; height: 60px;"></div>
+        <div class="app-info">
+          <h3 class="skeleton" style="width: 70%; height: 24px; margin-bottom: 8px;"></h3>
+          <div class="app-version skeleton" style="width: 40%; height: 16px;"></div>
         </div>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h2 class="fade-in">Find Your Next Favorite App</h2>
-                <p class="fade-in">Discover thousands of safe and verified Android apps, curated just for you.</p>
-                
-                <div class="search-area fade-in">
-                    <div class="search-container">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="search-bar" class="search-bar" placeholder="Search by name or tag...">
-                    </div>
-                    <div class="tag-filters" id="tag-filters"></div>
-                </div>
-
-                <div class="stats-counters fade-in">
-                    <div class="counter">
-                        <div class="count" data-target="500">0</div>
-                        <div class="label">Apps Available</div>
-                    </div>
-                    <div class="counter">
-                        <div class="count" data-target="1000">0</div>
-                        <div class="label">Downloads</div>
-                    </div>
-                    <div class="counter">
-                        <div class="count" data-target="100">0</div>
-                        <div class="label">Happy Users</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="app-collection" id="app-collection">
-            <div class="container">
-                <div class="app-collection-header">
-                    <h2>Featured Apps</h2>
-                </div>
-                <div class="app-grid" id="app-grid">
-                    <div class="loader" id="loader"></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-             <p><strong>About AppNest:</strong> AppNest provides free and safe app downloads for Android users. All apps are verified for security and performance.</p>
-            <p>© 2025 AppNest. All rights reserved. Owned by <a href="https://raojatin.in" target="_blank">Rao Jatin</a>.</p>
-            <p><em>This website is for demonstration purposes only.</em></p>
-        </div>
-    </footer>
-    
-    <div class="modal-overlay" id="premium-modal-overlay">
-        <div class="modal">
-            <i class="fa-solid fa-xmark modal-close" id="premium-modal-close"></i>
-            <h3><i class="fa-solid fa-star" style="color:#FFC107;"></i> Unlock Premium</h3>
-            <p>Get exclusive apps, an ad-free experience, and faster downloads with AppNest Premium.</p>
-            <button class="auth-button">Subscribe Now ($9.99/mo)</button>
-        </div>
+      </div>
+      <div class="app-description">
+        <div class="skeleton" style="width: 100%; height: 16px; margin-bottom: 8px;"></div>
+        <div class="skeleton" style="width: 80%; height: 16px;"></div>
+      </div>
+      <div class="app-meta">
+        <div class="meta-item skeleton" style="width: 30%; height: 14px;"></div>
+        <div class="meta-item skeleton" style="width: 40%; height: 14px;"></div>
+        <div class="meta-item skeleton" style="width: 20%; height: 14px;"></div>
+      </div>
+      <div class="app-actions">
+        <div class="download-btn skeleton" style="height: 42px;"></div>
+        <div class="update-btn skeleton" style="height: 42px;"></div>
+      </div>
     </div>
+    
+    <div class="app-card">
+      <div class="app-card-header">
+        <div class="app-icon skeleton" style="width: 60px; height: 60px;"></div>
+        <div class="app-info">
+          <h3 class="skeleton" style="width: 70%; height: 24px; margin-bottom: 8px;"></h3>
+          <div class="app-version skeleton" style="width: 40%; height: 16px;"></div>
+        </div>
+      </div>
+      <div class="app-description">
+        <div class="skeleton" style="width: 100%; height: 16px; margin-bottom: 8px;"></div>
+        <div class="skeleton" style="width: 80%; height: 16px;"></div>
+      </div>
+      <div class="app-meta">
+        <div class="meta-item skeleton" style="width: 30%; height: 14px;"></div>
+        <div class="meta-item skeleton" style="width: 40%; height: 14px;"></div>
+        <div class="meta-item skeleton" style="width: 20%; height: 14px;"></div>
+      </div>
+      <div class="app-actions">
+        <div class="download-btn skeleton" style="height: 42px;"></div>
+        <div class="update-btn skeleton" style="height: 42px;"></div>
+      </div>
+    </div>
+  </div>
+</main>
 
-    <script type="module">
-        // Firebase Imports
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, onSnapshot, doc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { getAuth, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, doc, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        // Firebase Configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyBoIFTdqtSiEHP6t5F1qyjyC7j2QZHX72s",
-            authDomain: "nudge-6ewqh.firebaseapp.com",
-            projectId: "nudge-6ewqh",
-            storageBucket: "nudge-6ewqh.appspot.com",
-            messagingSenderId: "948786100862",
-            appId: "1:948786100862:web:13f38ede345fbcfce7f62f"
-        };
+const firebaseConfig={apiKey:"AIzaSyBoIFTdqtSiEHP6t5F1qyjyC7j2QZHX72s",authDomain:"nudge-6ewqh.firebaseapp.com",projectId:"nudge-6ewqh",storageBucket:"nudge-6ewqh.appspot.com",messagingSenderId:"948786100862",appId:"1:948786100862:web:13f38ede345fbcfce7f62f"};
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
 
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
+const profileIcon=document.getElementById('profile-icon');
+const profileDropdown=document.getElementById('profile-dropdown');
+const provider=new GoogleAuthProvider();
 
-        // --- Global State ---
-        let allApps = [];
-        let currentFilter = 'All';
+function signIn(){signInWithPopup(auth,provider);}
+function logOut(){signOut(auth);}
 
-        // --- DOM Elements ---
-        const header = document.getElementById('header');
-        const appGrid = document.getElementById('app-grid');
-        const loader = document.getElementById('loader');
-        const searchBar = document.getElementById('search-bar');
-        const tagFiltersContainer = document.getElementById('tag-filters');
-        const profileIcon = document.getElementById('profile-icon');
-        const profileDropdown = document.getElementById('profile-dropdown');
-        const profileArea = document.querySelector('.profile-area');
-        const premiumModalOverlay = document.getElementById('premium-modal-overlay');
-        const premiumModalClose = document.getElementById('premium-modal-close');
+onAuthStateChanged(auth,user=>{
+  if(user){
+    profileIcon.innerHTML = `<i class="fa-solid fa-user"></i><span>${user.displayName}</span>`;
+    profileDropdown.innerHTML=`
+      <div class="user-info">
+        <p>${user.displayName}</p>
+        <p>${user.email}</p>
+      </div>
+      <a href="about.html"><i class="fa-solid fa-circle-info"></i>About</a>
+      <a href="privacy-policy.html"><i class="fa-solid fa-shield-alt"></i>Privacy Policy</a>
+      <a href="how-to-download.html"><i class="fa-solid fa-download"></i>How to Download Apps</a>
+      <a href="#version"><i class="fa-solid fa-code-branch"></i>Website Version 1.212X</a>
+      <button id="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</button>`;
+    document.getElementById('logout-btn').onclick=logOut;
+  }else{
+    profileIcon.innerHTML='<i class="fa-solid fa-user"></i><span>Login / Signup</span>';
+    profileDropdown.innerHTML=`<button id="login-btn" style="display: flex; align-items: center; justify-content: center; gap: 8px;"><i class="fa-brands fa-google"></i>Login with Google</button>`;
+    document.getElementById('login-btn').onclick=signIn;
+  }
+});
+profileIcon.onclick=()=>{profileDropdown.classList.toggle('active');};
 
-        // --- Authentication helpers ---
-        const provider = new GoogleAuthProvider();
-        const signInWithGoogle = () => signInWithPopup(auth, provider).catch(error => { console.error("Auth Error", error); });
-        const logOut = () => signOut(auth).catch(e => console.error("Signout error", e));
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.classList.remove('active');
+  }
+});
 
-        // Auth guard: redirect to login if not signed in
-        let authed = false;
-        onAuthStateChanged(auth, user => {
-            authed = !!user;
-            profileDropdown.innerHTML = user ? `
-                <p class="name">${user.displayName || 'User'}</p>
-                <p class="email">${user.email}</p>
-                <button class="logout-button">Logout</button>
-            ` : `
-                <p>Welcome to AppNest!</p>
-                <button class="auth-button">Login with Google</button>
-            `;
-            // attach action
-            const authAction = profileDropdown.querySelector('.logout-button') || profileDropdown.querySelector('.auth-button');
-            if (authAction) {
-                authAction.addEventListener('click', user ? logOut : signInWithGoogle);
-            }
+function randomDownloads(){return (Math.random()*10).toFixed(1)+'k+';}
+function randomVersion(){return 'v'+(Math.random()*10).toFixed(1);}
+function randomRating(){return Math.floor(Math.random()*5)+1;}
+function yesterday(){let d=new Date();d.setDate(d.getDate()-1);return d.toDateString();}
 
-            // If user is not logged in, redirect to login.html
-            if (!user) {
-                // keep visible header/profile but redirect to login
-                // small delay to allow UI to show briefly (optional)
-                setTimeout(() => {
-                    window.location.href = 'login.html';
-                }, 400);
-            }
-        });
-
-        profileIcon.addEventListener('click', e => {
-            e.stopPropagation();
-            profileDropdown.classList.toggle('active');
-        });
-
-        window.addEventListener('click', e => {
-            if (!profileArea.contains(e.target)) {
-                profileDropdown.classList.remove('active');
-            }
-        });
-
-        // --- Firestore Realtime Fetch ---
-        const appsCol = collection(db, 'apps');
-        onSnapshot(appsCol, (snapshot) => {
-            loader.style.display = 'none';
-            allApps = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            populateTagFilters();
-            applyFilters();
-        }, (err) => {
-            console.error("Snapshot error:", err);
-            loader.style.display = 'none';
-            appGrid.innerHTML = '<p class="no-apps-message">Unable to load apps.</p>';
-        });
-
-        // --- Filtering and Rendering ---
-        const applyFilters = () => {
-            const searchQuery = searchBar.value.toLowerCase().trim();
-
-            let filteredApps = allApps.filter(app => {
-                const nameMatch = (app.name || '').toLowerCase().includes(searchQuery);
-                const versionMatch = (app.version || '').toLowerCase().includes(searchQuery);
-                const descMatch = (app.description || '').toLowerCase().includes(searchQuery);
-                const tagMatch = (app.tags || []).some(tag => tag.toLowerCase().includes(searchQuery));
-                return nameMatch || versionMatch || descMatch || tagMatch;
-            });
-
-            if (currentFilter !== 'All') {
-                filteredApps = filteredApps.filter(app => (app.tags || []).includes(currentFilter));
-            }
-
-            renderApps(filteredApps);
-        };
-
-        const renderApps = (apps) => {
-            appGrid.innerHTML = apps.length === 0 
-                ? '<p class="no-apps-message">No apps found. Try a different search or filter!</p>'
-                : apps.map((app, idx) => `
-                    <div class="app-card" data-id="${app.id}" style="transition-delay: ${idx * 50}ms">
-                        <div class="app-card-content">
-                            <div class="app-card-header">
-                                <img src="${app.iconUrl || 'https://via.placeholder.com/64'}" alt="${app.name || ''}" class="app-image" onerror="this.onerror=null;this.src='https://via.placeholder.com/64';">
-                                <div class="app-info">
-                                    <h3 class="app-name">${app.name || ''}</h3>
-                                    <div class="app-meta">
-                                        <span class="app-rating">${generateStarRating(app.rating || 0)}</span>
-                                        <span><i class="fa-solid fa-download"></i> ${typeof app.downloads === 'number' ? app.downloads : (app.downloads || 'N/A')}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="app-description">${app.description || ''}</p>
-                            <a href="${app.apkUrl || '#'}" data-id="${app.id}" class="download-btn" target="_blank" rel="noopener">Download</a>
-                        </div>
-                    </div>
-                `).join('');
-
-            // attach click listeners for download increment
-            document.querySelectorAll('.download-btn').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    const id = btn.dataset.id;
-                    const href = btn.getAttribute('href');
-                    if (!id || !href || href === '#') return; // nothing to do
-
-                    e.preventDefault(); // prevent immediate navigation
-                    try {
-                         // increment downloads atomically
-                        const appRef = doc(db, 'apps', id);
-                        await updateDoc(appRef, { downloads: increment(1) });
-                    } catch (err) {
-                        console.error("Failed to increment downloads:", err);
-                    } finally {
-                        // open the link in a new tab after attempting increment
-                        window.open(href, '_blank', 'noopener');
-                    }
-                });
-            });
-
-            // Trigger scroll animations
-            observeCards();
-        };
-
-        const generateStarRating = (rating) => {
-            let stars = '';
-            for (let i = 1; i <= 5; i++) {
-                if (i <= rating) stars += '<i class="fa-solid fa-star"></i>';
-                else if (i - 0.5 <= rating) stars += '<i class="fa-solid fa-star-half-stroke"></i>';
-                else stars += '<i class="fa-regular fa-star"></i>';
-            }
-            return stars;
-        };
-
-        const populateTagFilters = () => {
-            const tags = new Set(['All']);
-            allApps.forEach(app => (app.tags || []).forEach(tag => tags.add(tag)));
-            
-            tagFiltersContainer.innerHTML = Array.from(tags).map(tag => 
-                `<button class="tag-filter ${tag === 'All' ? 'active' : ''}" data-tag="${tag}">${tag}</button>`
-            ).join('');
-
-            document.querySelectorAll('.tag-filter').forEach(button => {
-                button.addEventListener('click', () => {
-                    const current = document.querySelector('.tag-filter.active');
-                    if (current) current.classList.remove('active');
-                    button.classList.add('active');
-                    currentFilter = button.dataset.tag;
-                    applyFilters();
-                });
-            });
-        };
-
-        searchBar.addEventListener('input', () => applyFilters());
-
-        // --- UI Interactions & Animations ---
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('scrolled', window.scrollY > 50);
-        });
-
-        premiumModalClose.addEventListener('click', () => premiumModalOverlay.classList.remove('active'));
-        premiumModalOverlay.addEventListener('click', e => {
-            if (e.target === premiumModalOverlay) premiumModalOverlay.classList.remove('active');
-        });
-
-        document.querySelectorAll('.count').forEach(counter => {
-            const target = +counter.dataset.target;
-            const animate = () => {
-                const count = +counter.innerText;
-                const incrementVal = Math.ceil(target / 100);
-                if (count < target) {
-                    counter.innerText = Math.min(count + incrementVal, target);
-                    requestAnimationFrame(animate);
-                } else {
-                    counter.innerText = target.toLocaleString() + '+';
-                }
-            };
-            animate();
-        });
-
-        // On-scroll card animation
-        const observeCards = () => {
-            const cards = document.querySelectorAll('.app-card');
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            cards.forEach(card => observer.observe(card));
-        };
-    </script>
+const appGrid=document.getElementById('app-grid');
+const appsCol=collection(db,'apps');
+onSnapshot(appsCol,snap=>{
+  appGrid.innerHTML='';
+  snap.forEach(docSnap=>{
+    const app=docSnap.data();const id=docSnap.id;
+    appGrid.innerHTML+=`
+      <div class="app-card">
+        <div class="app-card-header">
+          <div class="app-icon">
+            ${app.iconUrl ? `<img src="${app.iconUrl}" alt="${app.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;">` : `<i class="fa-solid fa-mobile-alt"></i>`}
+          </div>
+          <div class="app-info">
+            <h3>${app.name}</h3>
+            <span class="app-version">${app.version || randomVersion()}</span>
+          </div>
+        </div>
+        <p class="app-description">${app.description || 'No details available'} <br><b></b></p>
+        <div class="app-meta">
+          <span class="meta-item"><i class="fa-solid fa-download"></i> ${randomDownloads()}</span>
+          <span class="meta-item"><i class="fa-solid fa-calendar"></i> Updated ${yesterday()}</span>
+          <span class="meta-item"><i class="fa-solid fa-star"></i> ${randomRating()}★</span>
+        </div>
+        <div class="app-actions">
+          <a href="${app.apkUrl}" target="_blank"><button class="download-btn"><i class="fa-solid fa-download"></i>Download</button></a>
+          <button class="update-btn" data-id="${id}"><i class="fa-solid fa-bell"></i>Request Update</button>
+        </div>
+      </div>`;
+  });
+  document.querySelectorAll('.update-btn').forEach(btn=>{
+    btn.onclick=async()=>{
+      const user=auth.currentUser;
+      if(!user){alert('Please login first');return;}
+      const appRef=doc(db,'apps',btn.dataset.id);
+      await updateDoc(appRef,{requests:arrayUnion(user.email)});
+      btn.innerHTML = '<i class="fa-solid fa-check"></i>Requested';
+      btn.style.background = 'var(--success)';
+      btn.disabled = true;
+      setTimeout(() => {
+        alert('Update request sent!');
+      }, 300);
+    };
+  });
+});
+</script>
 </body>
 </html>

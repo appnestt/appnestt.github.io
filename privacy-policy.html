@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - AppNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .logo i {
+      margin-right: 12px;
+      font-size: 28px;
+    }
+    
+    .logo:hover {
+      color: var(--primary-dark);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    /* Main Content */
+    main {
+      padding: 120px 5% 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .page-title {
+      margin-bottom: 30px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark);
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .page-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    .last-updated {
+      background: var(--gray-light);
+      padding: 10px 15px;
+      border-radius: var(--radius);
+      margin-bottom: 30px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+    
+    .policy-content {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    
+    .policy-section {
+      margin-bottom: 40px;
+    }
+    
+    .policy-section h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .policy-section h2 i {
+      color: var(--secondary);
+    }
+    
+    .policy-section p {
+      margin-bottom: 15px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+    
+    .policy-section ul {
+      margin: 15px 0;
+      padding-left: 20px;
+    }
+    
+    .policy-section li {
+      margin-bottom: 10px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+    
+    .highlight-box {
+      background: #f0f7ff;
+      border-left: 4px solid var(--primary);
+      padding: 20px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 25px 0;
+    }
+    
+    .security-badge {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 20px;
+      border-radius: var(--radius);
+      margin: 30px 0;
+    }
+    
+    .security-badge i {
+      font-size: 32px;
+    }
+    
+    .security-badge div {
+      flex: 1;
+    }
+    
+    .security-badge h3 {
+      margin-bottom: 5px;
+    }
+    
+    .testing-process {
+      background: #f8fafc;
+      border-radius: var(--radius);
+      padding: 25px;
+      margin: 25px 0;
+    }
+    
+    .testing-process h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .process-step {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    
+    .process-step i {
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .process-step h4 {
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .process-step p {
+      font-size: 14px;
+      color: var(--gray);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 5%;
+      text-align: center;
+      margin-top: 60px;
+    }
+    
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 20px 0;
+    }
+    
+    .footer-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .copyright {
+      margin-top: 20px;
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 5%;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      main {
+        padding: 150px 5% 30px;
+      }
+      
+      .page-title {
+        font-size: 28px;
+      }
+      
+      .policy-content {
+        padding: 25px;
+      }
+      
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo"><i class="fa-solid fa-dove"></i>AppNest</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html" class="active">Privacy Policy</a>
+    <a href="how-to-download.html">How To Download</a>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Privacy Policy</h1>
+  
+  <div class="last-updated">
+    <i class="fa-solid fa-calendar"></i> Last updated: August 20, 2025
+  </div>
+  
+  <div class="policy-content">
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-shield-alt"></i> Your Privacy Matters</h2>
+      <p>At AppNest, we take your privacy and security seriously. This Privacy Policy explains how we handle your information when you use our platform to discover and download Android applications.</p>
+      
+      <div class="security-badge">
+        <i class="fa-solid fa-lock"></i>
+        <div>
+          <h3>100% Secure Platform</h3>
+          <p>All applications on AppNest undergo rigorous testing to ensure they are safe, secure, and free from malware or data leakage risks.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-mobile-alt"></i> App Safety & Testing Process</h2>
+      <p>We understand that security is paramount when downloading applications. That's why we've implemented a thorough testing protocol for every app available on our platform:</p>
+      
+      <div class="testing-process">
+        <h3><i class="fa-solid fa-flask"></i> Our Rigorous Testing Process</h3>
+        <p>Before any application becomes available on AppNest, it goes through our multi-step verification process:</p>
+        
+        <div class="process-steps">
+          <div class="process-step">
+            <i class="fa-solid fa-search"></i>
+            <h4>Initial Screening</h4>
+            <p>Every app is manually reviewed by our team for obvious red flags</p>
+          </div>
+          <div class="process-step">
+            <i class="fa-solid fa-virus"></i>
+            <h4>Malware Scan</h4>
+            <p>We use industry-leading tools to detect and eliminate malware</p>
+          </div>
+          <div class="process-step">
+            <i class="fa-solid fa-code"></i>
+            <h4>Code Analysis</h4>
+            <p>Our developers analyze the app's behavior and permissions</p>
+          </div>
+          <div class="process-step">
+            <i class="fa-solid fa-check-double"></i>
+            <h4>Real-World Testing</h4>
+            <p>We install and use each app to verify its functionality and safety</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="highlight-box">
+        <p><strong>No Data Leakage Guarantee:</strong> We thoroughly test each application to ensure it doesn't collect unnecessary personal information or leak your data to third parties. Your privacy is our priority.</p>
+      </div>
+    </section>
+    
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-info-circle"></i> Information We Collect</h2>
+      <p>AppNest is designed to respect your privacy. We collect minimal information to provide and improve our services:</p>
+      
+      <ul>
+        <li><strong>Basic account information</strong> (if you choose to create an account)</li>
+        <li><strong>App download preferences</strong> to personalize your experience</li>
+        <li><strong>Technical information</strong> such as your device type and OS version</li>
+        <li><strong>Usage data</strong> to understand how our services are being used</li>
+      </ul>
+      
+      <p>We never sell your personal information to third parties. Any data we collect is used solely to improve your experience on AppNest.</p>
+    </section>
+    
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-download"></i> Third-Party Applications</h2>
+      <p>While we rigorously test all applications available on AppNest, please note:</p>
+      
+      <ul>
+        <li>We are not the developers of most applications available on our platform</li>
+        <li>Each application has its own privacy practices and policies</li>
+        <li>We recommend reviewing the privacy policy of any application you download</li>
+        <li>We regularly audit applications to ensure they continue to meet our security standards</li>
+      </ul>
+    </section>
+    
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-cookie"></i> Cookies & Tracking</h2>
+      <p>AppNest uses minimal cookies to enhance your experience:</p>
+      
+      <ul>
+        <li><strong>Essential cookies</strong> that are necessary for the website to function properly</li>
+        <li><strong>Preference cookies</strong> to remember your settings and preferences</li>
+        <li><strong>Analytical cookies</strong> that help us understand how visitors interact with our website</li>
+      </ul>
+      
+      <p>We do not use cookies to track your activity across other websites, and we limit data collection to what is necessary to provide our services.</p>
+    </section>
+    
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-user-shield"></i> Your Rights</h2>
+      <p>You have the right to:</p>
+      
+      <ul>
+        <li>Access and receive a copy of your personal data</li>
+        <li>Correct inaccurate or incomplete information we hold about you</li>
+        <li>Request deletion of your personal data</li>
+        <li>Object to or restrict certain types of processing of your data</li>
+        <li>Withdraw consent at any time where we rely on consent to process your data</li>
+      </ul>
+      
+      <p>To exercise any of these rights, please contact us using the information provided in the Contact section.</p>
+    </section>
+    
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-envelope"></i> Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or our practices, please contact us at:</p>
+      
+      <ul>
+        <li><strong>Email:</strong> privacy@appnest.com</li>
+        <li><strong>Website:</strong> <a href="contact.html">AppNest Contact Form</a></li>
+      </ul>
+      
+      <p>We take all privacy concerns seriously and will respond to your inquiry in a timely manner.</p>
+    </section>
+    
+    <section class="policy-section">
+      <h2><i class="fa-solid fa-pencil-alt"></i> Policy Changes</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+      
+      <p>We encourage you to review this Privacy Policy periodically to stay informed about our information practices.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="logo" style="justify-content: center; color: white; margin-bottom: 20px;">
+      <i class="fa-solid fa-dove"></i>AppNest
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="how-to-download.html">How To Download</a>
+    </div>
+    <div class="copyright">
+      &copy; 2025 AppNest. Created by Rao Jatin. All rights reserved.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

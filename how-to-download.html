@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Download - AppNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .logo i {
+      margin-right: 12px;
+      font-size: 28px;
+    }
+    
+    .logo:hover {
+      color: var(--primary-dark);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    /* Main Content */
+    main {
+      padding: 120px 5% 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .page-title {
+      margin-bottom: 30px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark);
+      position: relative;
+      padding-bottom: 15px;
+      text-align: center;
+    }
+    
+    .page-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    .intro-text {
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--gray);
+      font-size: 18px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .download-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    
+    .step.reverse {
+      flex-direction: row-reverse;
+    }
+    
+    .step-content {
+      flex: 1;
+    }
+    
+    .step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .step h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+    
+    .step p {
+      color: var(--gray);
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+    
+    .step-highlight {
+      background: #f0f7ff;
+      border-left: 4px solid var(--primary);
+      padding: 15px 20px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 20px 0;
+    }
+    
+    .step-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .image-placeholder {
+      width: 100%;
+      max-width: 400px;
+      height: 250px;
+      background: linear-gradient(45deg, #e2e8f0, #cbd5e1);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .image-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.1) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+    
+    .download-button-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+    
+    .success-message {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 30px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .success-message i {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+    
+    .success-message h2 {
+      margin-bottom: 10px;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      margin-top: 60px;
+    }
+    
+    .faq-title {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--dark);
+    }
+    
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .faq-item {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    
+    .faq-question {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .faq-question i {
+      color: var(--primary);
+    }
+    
+    .faq-answer {
+      color: var(--gray);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 5%;
+      text-align: center;
+      margin-top: 60px;
+    }
+    
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 20px 0;
+    }
+    
+    .footer-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .copyright {
+      margin-top: 20px;
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .step, .step.reverse {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .step-number {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .step-highlight {
+        text-align: left;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 5%;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      main {
+        padding: 150px 5% 30px;
+      }
+      
+      .page-title {
+        font-size: 28px;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo"><i class="fa-solid fa-dove"></i>AppNest</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="privacy-p.html">Privacy Policy</a>
+    <a href="how-to-download.html" class="active">How to Download</a>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">How to Download APK Files</h1>
+  
+  <p class="intro-text">Follow these simple steps to download your favorite apps from AppNest. Our process is quick, secure, and easy for everyone.</p>
+  
+  <div class="download-steps">
+    <div class="step">
+      <div class="step-content">
+        <div class="step-number">1</div>
+        <h2>Select Your APK</h2>
+        <p>Browse through our curated collection of applications and select the one you want to download. You can use our search feature or categories to find specific apps.</p>
+        <p>Each app card displays important information like version, size, and ratings to help you make the right choice.</p>
+      </div>
+      <div class="step-image">
+        <div class="image-placeholder" style="width:100%; text-align:center;">
+  <img src="https://i.ibb.co/W41g47WK/Picsart-25-08-25-10-54-55-698.jpg" 
+       alt="App Selection Screen" 
+       style="width:100%; height:auto; display:block;">
+</div>
+      </div>
+    </div>
+    
+    <div class="step reverse">
+      <div class="step-content">
+        <div class="step-number">2</div>
+        <h2>Click the Download Button</h2>
+        <p>Once you've selected your desired app, click on the blue download button with the downward arrow icon.</p>
+        <div class="step-highlight">
+          <p>This button will redirect you to a secure download link where your APK file is hosted.</p>
+        </div>
+        <div class="download-button-demo">
+          <i class="fa-solid fa-download"></i> Download APK
+        </div>
+      </div>
+      <div class="step-image">
+        <div class="image-placeholder" style="width:100%; text-align:center;">
+  <img src="https://i.ibb.co/Kc8wGRbY/Picsart-25-08-25-10-56-29-470.png" 
+       alt="Download Button Highlight" 
+       style="width:100%; height:auto; display:block;">
+</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-content">
+        <div class="step-number">3</div>
+        <h2>Automatic Download Starts</h2>
+        <p>After clicking the download button, your APK download will begin automatically. Depending on your browser settings, you may see a confirmation prompt.</p>
+        <p>For Android devices, you might need to allow installation from unknown sources when installing the APK.</p>
+      </div>
+      <div class="step-image">
+        <div class="image-placeholder" style="width:100%; text-align:center;">
+  <img src="https://i.ibb.co/Zz6vq604/Picsart-25-08-25-10-59-15-387.png" 
+       alt="Download Progress Screen" 
+       style="width:100%; height:auto; display:block;">
+</div>
+      </div>
+    </div>
+    
+    <div class="step reverse">
+      <div class="step-content">
+        <div class="step-number">4</div>
+        <h2>Install and Enjoy</h2>
+        <p>Once the download is complete, open the APK file from your notifications or downloads folder to begin installation.</p>
+        <p>Follow the on-screen instructions to complete the installation process. After installation, you can open the app and start using it immediately.</p>
+      </div>
+      <div class="step-image">
+        <div class="image-placeholder" style="width:100%; text-align:center;">
+  <img src="https://i.ibb.co/27YFZvXc/Picsart-25-08-25-11-01-31-533.png" 
+       alt="Installation Process" 
+       style="width:100%; height:auto; display:block;">
+</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="success-message">
+    <i class="fa-solid fa-check-circle"></i>
+    <h2>APK Successfully Downloaded!</h2>
+    <p>Thank you for using AppNest. Enjoy your new application!</p>
+  </div>
+  
+  <div class="faq-section">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question"><i class="fa-solid fa-question-circle"></i> Is it safe to download APK files from AppNest?</div>
+        <div class="faq-answer">Yes, absolutely! All APK files on AppNest are thoroughly tested by our team for security and malware before being made available for download.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question"><i class="fa-solid fa-question-circle"></i> Why do I need to allow installation from unknown sources?</div>
+        <div class="faq-answer">Android requires this permission for security reasons when installing apps outside of the Google Play Store. You can enable it in Settings > Security > Unknown Sources.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question"><i class="fa-solid fa-question-circle"></i> What if the download doesn't start?</div>
+        <div class="faq-answer">Try refreshing the page or checking your internet connection. If problems persist, contact our support team for assistance.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question"><i class="fa-solid fa-question-circle"></i> How often are apps updated on AppNest?</div>
+        <div class="faq-answer">We regularly update our app collection to ensure you have access to the latest versions. You can request updates using the "Request Update" button on any app page.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="logo" style="justify-content: center; color: white; margin-bottom: 20px;">
+      <i class="fa-solid fa-dove"></i>AppNest
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="how-to-download.html">How to Download</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+    <div class="copyright">
+      &copy; 2025 AppNest. Created by Rao Jatin. All rights reserved.
+    </div>
+  </div>
+</footer>
+</body>
+</html>
